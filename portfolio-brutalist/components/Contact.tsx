@@ -6,6 +6,7 @@ import { profile, socials } from "@/lib/data";
 import { Reveal } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
 import { SlideLines } from "./SlideText";
+import { ResumeButton } from "./ResumeButton";
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
@@ -68,6 +69,14 @@ export function Contact() {
                   </>
                 )}
               </button>
+            </div>
+          </div>
+
+          {/* Résumé */}
+          <div className="mt-8">
+            <span className="label">Résumé</span>
+            <div className="mt-3">
+              <ResumeButton />
             </div>
           </div>
         </Reveal>

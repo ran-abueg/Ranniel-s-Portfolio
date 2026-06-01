@@ -1,13 +1,12 @@
 "use client";
 
-import { ArrowUp, Github, Instagram, Linkedin, Twitter } from "lucide-react";
+import { ArrowUp, Github, Instagram, Linkedin } from "lucide-react";
 import { nav, profile, socials } from "@/lib/data";
 import { Clock } from "./Clock";
 
 const iconMap = {
   GitHub: Github,
   LinkedIn: Linkedin,
-  X: Twitter,
   Instagram: Instagram,
 } as const;
 

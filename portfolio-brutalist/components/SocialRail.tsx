@@ -1,12 +1,11 @@
 "use client";
 
-import { Github, Linkedin, Twitter, Instagram, Mail } from "lucide-react";
+import { Github, Linkedin, Instagram, Mail } from "lucide-react";
 import { profile, socials } from "@/lib/data";
 
 const iconMap = {
   GitHub: Github,
   LinkedIn: Linkedin,
-  X: Twitter,
   Instagram: Instagram,
 } as const;
 
