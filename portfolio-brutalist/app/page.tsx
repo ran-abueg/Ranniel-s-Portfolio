@@ -1,0 +1,31 @@
+import { Header } from "@/components/Header";
+import { Hero } from "@/components/Hero";
+import { DisplayBand } from "@/components/DisplayBand";
+import { About } from "@/components/About";
+import { FeaturedWork } from "@/components/FeaturedWork";
+import { Recognition } from "@/components/Recognition";
+import { Testimonials } from "@/components/Testimonials";
+import { Contact } from "@/components/Contact";
+import { Footer } from "@/components/Footer";
+import { SocialRail } from "@/components/SocialRail";
+import { CornerWidget } from "@/components/CornerWidget";
+
+export default function Home() {
+  return (
+    <>
+      <Header />
+      <SocialRail />
+      <CornerWidget />
+      <main id="main">
+        <Hero />
+        <DisplayBand />
+        <About />
+        <FeaturedWork />
+        <Recognition />
+        <Testimonials />
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  );
+}

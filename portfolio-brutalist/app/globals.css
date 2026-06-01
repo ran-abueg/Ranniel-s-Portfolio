@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   DESIGN TOKENS  — edit these to re-skin the site.
+   Colors are stored as "R G B" channels so Tailwind opacity
+   modifiers (e.g. bg-ink/80, border-accent/40) work everywhere.
+   ============================================================ */
+:root {
+  --bg: 10 10 10;
+  --bg-soft: 15 15 16;
+  --surface: 20 20 22;
+  --fg: 250 250 250;
+  --fg-muted: 161 161 170;
+  --fg-faint: 90 90 98;
+  --accent: 129 140 248;
+  --accent-soft: 99 102 241;
+  --line: rgba(250, 250, 250, 0.1);
+}
+
+/* Light mode — not a naive invert; warmer paper, deeper ink. */
+.light {
+  --bg: 244 242 237;
+  --bg-soft: 236 234 227;
+  --surface: 255 255 255;
+  --fg: 13 13 15;
+  --fg-muted: 86 86 96;
+  --fg-faint: 154 154 162;
+  --accent: 79 70 229;
+  --accent-soft: 99 102 241;
+  --line: rgba(13, 13, 15, 0.12);
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--fg));
+  font-feature-settings: "ss01", "cv01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgb(var(--accent));
+  color: rgb(10 10 10);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--bg));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--fg-faint));
+  border: 3px solid rgb(var(--bg));
+  border-radius: 999px;
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-12;
+  }
+
+  .label {
+    @apply font-mono text-[10px] uppercase tracking-label text-paper-muted sm:text-[11px];
+  }
+
+  .hairline {
+    @apply h-px w-full bg-line;
+  }
+
+  /* Faint grid overlay for dark sections */
+  .grid-overlay {
+    background-image: linear-gradient(
+        to right,
+        var(--line) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-paper-muted transition-colors duration-200 sm:text-[11px];
+  }
+
+  .pill-accent {
+    @apply border-accent/40 text-accent;
+  }
+
+  .ghost-text {
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(var(--fg-faint));
+  }
+
+  .link-underline {
+    @apply relative inline-block;
+  }
+  .link-underline::after {
+    content: "";
+    @apply absolute -bottom-0.5 left-0 h-px w-full origin-right scale-x-0 bg-current transition-transform duration-300 ease-out;
+  }
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after {
+    @apply origin-left scale-x-100;
+  }
+
+  .focusable {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink;
+  }
+}
+
+/* Display type baseline tweaks */
+.display {
+  font-family: var(--font-display);
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
