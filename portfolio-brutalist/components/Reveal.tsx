@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
 
 type RevealProps = {
@@ -13,8 +13,13 @@ type RevealProps = {
 };
 
 /**
- * Scroll-triggered entrance. Collapses to a no-op when the user
- * prefers reduced motion (content is shown immediately, fully visible).
+ * Scroll-triggered entrance animation.
+ *
+ * NOTE: the `hidden`/`show` values are intentionally CONSTANT (not branched on
+ * `useReducedMotion`). Branching the rendered initial state on a hook that
+ * resolves differently on server vs client is what caused React hydration
+ * mismatches. Reduced-motion is honored globally instead: `globals.css` zeroes
+ * out animation/transition durations under `prefers-reduced-motion`.
  */
 export function Reveal({
   children,
@@ -24,16 +29,14 @@ export function Reveal({
   as = "div",
   once = true,
 }: RevealProps) {
-  const reduce = useReducedMotion();
-
   const variants: Variants = {
-    hidden: { opacity: 0, y: reduce ? 0 : y },
+    hidden: { opacity: 0, y },
     show: {
       opacity: 1,
       y: 0,
       transition: {
         duration: 0.6,
-        delay: reduce ? 0 : delay,
+        delay,
         ease: [0.16, 1, 0.3, 1],
       },
     },

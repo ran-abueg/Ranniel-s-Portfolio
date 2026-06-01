@@ -5,6 +5,7 @@ import { Check, Copy } from "lucide-react";
 import { profile, socials } from "@/lib/data";
 import { Reveal } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
+import { SlideLines } from "./SlideText";
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
@@ -27,13 +28,12 @@ export function Contact() {
     >
       <SectionLabel index="05" title="Contact" />
 
-      <Reveal>
-        <h2 className="display text-[clamp(2.8rem,11vw,9rem)] text-paper">
-          Let&apos;s Work
-          <br />
+      <h2 className="display text-[clamp(2.8rem,11vw,9rem)] text-paper">
+        <SlideLines>
+          <span>Let&apos;s Work</span>
           <span className="ghost-text">Together</span>
-        </h2>
-      </Reveal>
+        </SlideLines>
+      </h2>
 
       <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12">
         <Reveal delay={0.05} className="lg:col-span-6">

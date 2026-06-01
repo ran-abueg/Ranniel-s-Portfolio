@@ -1,0 +1,18 @@
+# Local skill tooling (installed via `skills add`) — not part of the site
+.agents/
+skills-lock.json
+
+# Dependencies / build output (also covered in portfolio-brutalist/.gitignore)
+node_modules/
+.next/
+out/
+build/
+
+# Env / secrets
+.env
+.env*.local
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.pem

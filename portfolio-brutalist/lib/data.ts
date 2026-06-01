@@ -4,30 +4,30 @@
    ============================================================ */
 
 export const profile = {
-  name: "Alex Rivera",
-  firstName: "Alex",
-  lastName: "Rivera",
-  role: "Software Developer",
+  name: "Ranniel Abueg",
+  firstName: "Ranniel",
+  lastName: "Abueg",
+  role: "Full Stack Web Developer",
   // Two-line hero headline; each entry is a line.
-  headline: ["Software", "Developer"],
-  location: "Lisbon, PT",
+  headline: ["Full-Stack", "Web Developer"],
+  location: "Cavite, PH",
   year: "2026",
   status: "Open for work",
-  email: "hello@alexrivera.dev",
+  email: "rannielabueg17@gmail.com",
   metaDescription:
-    "Alex Rivera — full-stack software developer crafting fast, accessible web products with React, TypeScript and Next.js.",
+    "Ranniel Abueg — full-stack web developer building fast, accessible, AI-powered web apps with React, Next.js, TypeScript and Tailwind.",
   // Short hero tagline tags
-  heroTags: ["Full-Stack", "TypeScript", "Next.js", "Systems & UI"],
+  heroTags: ["Full-Stack", "React", "Next.js", "UI/UX"],
   // Big scrolling display band words
-  band: ["Web Dev", "& Apps", "UI", "& Systems"],
+  band: ["Web Dev", "& Apps", "UI/UX", "& AI"],
 };
 
 export const about = {
-  lead: "I build software at the seam between engineering and design.",
+  lead: "I build web apps at the seam between engineering and design.",
   paragraphs: [
-    "I'm a full-stack developer with seven years spent shipping products that have to feel as good as they perform — from real-time dashboards to design systems used by dozens of engineers.",
-    "My work lives in the details: a 60fps interaction, an API that's a pleasure to consume, a component that survives three redesigns. I care about accessibility, type safety, and code that the next person can actually read.",
-    "Currently freelancing and open to senior product-engineering roles. Always happy to talk shop over coffee or a long async thread.",
+    "I'm a full-stack web developer and fresh Computer Science graduate from Lyceum of the Philippines University – Cavite (Dean's List), where I led my thesis team to a Best-in-Thesis nomination and presented our work internationally in Japan.",
+    "As a front-end engineering intern at Leentech, I delivered 90% of the front-end for a US-based job portal and owned the UI/UX end to end — from layout to final client pitch. I care about responsive interfaces, clean code, and details that make a product feel considered.",
+    "Lately I've been shipping a steady stream of React, Next.js and AI-powered apps on Vercel. Currently open for work and happy to talk over a long async thread or a quick call.",
   ],
 };
 
@@ -39,30 +39,42 @@ export type StackGroup = {
 export const stack: StackGroup[] = [
   {
     label: "Frontend",
-    items: ["React", "Next.js", "TypeScript", "Tailwind", "Framer Motion"],
+    items: [
+      "React.js",
+      "Next.js",
+      "TypeScript",
+      "JavaScript",
+      "Tailwind",
+      "Framer Motion",
+      "Bootstrap",
+      "HTML/CSS",
+    ],
   },
   {
     label: "Backend",
-    items: ["Node.js", "tRPC", "GraphQL", "Go", "REST"],
+    items: ["Node.js", "Python", "REST APIs", "SQL"],
   },
   {
-    label: "Database",
-    items: ["PostgreSQL", "Prisma", "Redis", "SQLite"],
+    label: "Database & AI",
+    items: ["PostgreSQL", "MySQL", "Supabase", "AI SDK", "Machine Learning"],
   },
   {
     label: "Tools",
-    items: ["Docker", "AWS", "Vercel", "Figma", "Playwright"],
+    items: ["AWS", "Vercel", "Git", "Three.js", "Figma", "Cursor", "VS Code"],
   },
 ];
 
 export type Project = {
   index: string;
   title: string;
+  slug: string; // stable id → screenshot filename (public/previews/<slug>.png)
   blurb: string;
   tags: string[];
   year: string;
-  href: string;
-  // Image used in the laptop preview. Replace with /public assets if you like.
+  href: string; // live deployment URL — also the screenshot source
+  // Real screenshot of the live site, captured by `npm run shoot-previews`.
+  shot: string;
+  // Fallback image used if a screenshot hasn't been captured / failed.
   image: string;
   accentLabel: string;
 };
@@ -70,51 +82,143 @@ export type Project = {
 export const projects: Project[] = [
   {
     index: "01",
-    title: "Helmsman",
+    title: "Design Concept Generator",
+    slug: "design-concept-generator",
     blurb:
-      "A real-time fleet-ops dashboard rendering 50k live data points without dropping a frame.",
-    tags: ["Next.js", "WebSockets", "D3", "PostgreSQL"],
+      "Turns a creative brief into visual moodboards across multiple aesthetic directions to kick-start homepage design.",
+    tags: ["Next.js", "AI SDK", "Tailwind"],
     year: "2025",
-    href: "#",
+    href: "https://design-concept-generator.vercel.app/",
+    shot: "/previews/design-concept-generator.png",
     image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
-    accentLabel: "Realtime",
+      "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1400&q=80",
+    accentLabel: "AI / Design",
   },
   {
     index: "02",
-    title: "Paperdraft",
+    title: "Morning Briefing",
+    slug: "morning-briefing",
     blurb:
-      "Collaborative writing app with offline-first sync and conflict-free editing for teams.",
-    tags: ["React", "CRDT", "Rust/WASM", "Tauri"],
-    year: "2024",
-    href: "#",
+      "A daily live briefing dashboard that auto-updates at 7:00 AM Manila time, with on-demand manual refresh.",
+    tags: ["Next.js", "React", "Cron"],
+    year: "2025",
+    href: "https://morning-briefing-hazel-one.vercel.app/",
+    shot: "/previews/morning-briefing.png",
     image:
-      "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1400&q=80",
-    accentLabel: "Editor",
+      "https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=1400&q=80",
+    accentLabel: "Dashboard",
   },
   {
     index: "03",
-    title: "Northbeam UI",
+    title: "The Trend Index",
+    slug: "trend-index",
     blurb:
-      "An accessible, themeable component library and design-token pipeline used across 12 teams.",
-    tags: ["TypeScript", "Radix", "Style Dictionary", "Storybook"],
-    year: "2024",
-    href: "#",
+      "A trend-tracking tool that surfaces and ranks what's rising, packaged in a clean editorial layout.",
+    tags: ["Next.js", "Tailwind", "Charts"],
+    year: "2025",
+    href: "https://trend-finder-liart.vercel.app/",
+    shot: "/previews/trend-index.png",
     image:
-      "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=1400&q=80",
-    accentLabel: "Design Sys",
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
+    accentLabel: "Analytics",
   },
   {
     index: "04",
-    title: "Tidepool",
+    title: "YouTube Analyst",
+    slug: "youtube-analyst",
     blurb:
-      "A serverless analytics engine that turns raw events into dashboards in under a second.",
-    tags: ["Go", "ClickHouse", "AWS Lambda", "gRPC"],
-    year: "2023",
-    href: "#",
+      "Analyzes channels and videos to surface metrics and insights about content performance and viewership.",
+    tags: ["Next.js", "AI SDK", "YouTube API"],
+    year: "2025",
+    href: "https://youtube-analyst-sepia.vercel.app/",
+    shot: "/previews/youtube-analyst.png",
     image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80",
-    accentLabel: "Analytics",
+      "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=1400&q=80",
+    accentLabel: "Analytics / AI",
+  },
+  {
+    index: "05",
+    title: "Aure",
+    slug: "aure",
+    blurb:
+      "A refined design-studio platform for thoughtfully conceived objects and experiences.",
+    tags: ["Next.js", "Tailwind", "Motion"],
+    year: "2025",
+    href: "https://aure-livid.vercel.app/",
+    shot: "/previews/aure.png",
+    image:
+      "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=1400&q=80",
+    accentLabel: "Design",
+  },
+  {
+    index: "06",
+    title: "TesTech",
+    slug: "testech",
+    blurb:
+      "A QA tooling platform bundling visual-regression, end-to-end orchestration and synthetic data generation.",
+    tags: ["Next.js", "TypeScript", "Tailwind"],
+    year: "2025",
+    href: "https://tes-tech-mu.vercel.app/",
+    shot: "/previews/testech.png",
+    image:
+      "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1400&q=80",
+    accentLabel: "DevTools",
+  },
+  {
+    index: "07",
+    title: "Landmarks Atlas",
+    slug: "landmarks-atlas",
+    blurb:
+      "An interactive archive of iconic buildings — blueprints, renders and silhouettes with scroll-driven motion.",
+    tags: ["Next.js", "Three.js", "Motion"],
+    year: "2025",
+    href: "https://3-d-landmark.vercel.app/",
+    shot: "/previews/landmarks-atlas.png",
+    image:
+      "https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1400&q=80",
+    accentLabel: "3D / Interactive",
+  },
+  {
+    index: "08",
+    title: "Ember",
+    slug: "ember",
+    blurb:
+      "A smart slow-brew coffee app for deliberate brewing and keeping every cup warm to the last sip.",
+    tags: ["Next.js", "React", "Tailwind"],
+    year: "2025",
+    href: "https://day-two-m333.vercel.app/",
+    shot: "/previews/ember.png",
+    image:
+      "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1400&q=80",
+    accentLabel: "Product",
+  },
+  {
+    index: "09",
+    title: "Havenham",
+    slug: "havenham",
+    blurb:
+      "A product site for customizable modular housing units built for efficient construction and durability.",
+    tags: ["Next.js", "Tailwind", "Motion"],
+    year: "2025",
+    href: "https://havenham.vercel.app/",
+    shot: "/previews/havenham.png",
+    image:
+      "https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1400&q=80",
+    accentLabel: "Landing",
+  },
+  {
+    index: "10",
+    title: "Tester Smart Watch Pro",
+    slug: "tester-smart-watch-pro",
+    blurb:
+      "A product experience for a smartwatch — features, specs and monitoring presented for a wearable device.",
+    tags: ["Next.js", "React", "Tailwind"],
+    year: "2025",
+    href: "https://tester-watch-pro.vercel.app/",
+    shot: "/previews/tester-smart-watch-pro.png",
+    image:
+      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1400&q=80",
+    accentLabel: "Wearable",
   },
 ];
 
@@ -131,34 +235,34 @@ export const milestones: Milestone[] = [
   {
     year: "2025",
     category: "Award",
-    title: "Frontend Guild — Craft Award",
+    title: "Best in Thesis Candidate",
     description:
-      "Recognized for the Helmsman rendering pipeline and its open-sourced virtualization core.",
+      "Nominated as Best in Thesis at LPU–Cavite for ReadSpeak, an AI reading-pronunciation analyzer hitting 95% accuracy.",
     icon: "Award",
   },
   {
-    year: "2024",
-    category: "Open Source",
-    title: "10k★ on Northbeam UI",
+    year: "2025",
+    category: "International",
+    title: "Presented in Japan",
     description:
-      "Component library crossed ten thousand stars and 200+ contributors in eighteen months.",
+      "ReadSpeak was published and presented internationally in Japan as a recognized innovative academic project.",
+    icon: "Mic",
+  },
+  {
+    year: "2025",
+    category: "Honors",
+    title: "Dean's List — B.S. Computer Science",
+    description:
+      "Graduated from Lyceum of the Philippines University – Cavite with Dean's List honors.",
     icon: "Star",
   },
   {
     year: "2024",
-    category: "Launch",
-    title: "Paperdraft Public Beta",
+    category: "Internship",
+    title: "Front-End Engineer — Leentech",
     description:
-      "Shipped offline-first collaborative editing to 30,000 early users with zero data-loss incidents.",
+      "Delivered 90% of the front-end and led UI/UX for a US-based job portal, pitched successfully within a month.",
     icon: "Rocket",
-  },
-  {
-    year: "2023",
-    category: "Speaking",
-    title: "Keynote — RenderConf",
-    description:
-      "Talked to 1,200 engineers about building interfaces that stay at 60fps under real load.",
-    icon: "Mic",
   },
 ];
 
@@ -168,30 +272,36 @@ export type Testimonial = {
   title: string;
 };
 
+/* NOTE: these testimonials are sample/placeholder copy — swap in real quotes
+   and attributions when you collect them. */
 export const testimonials: Testimonial[] = [
   {
     quote:
-      "Alex is the rare engineer who treats design constraints as first-class requirements. The work shipped early and felt twice as expensive as our budget.",
-    name: "Dana Okafor",
-    title: "VP Product, Meridian",
+      "Ranniel took our half-formed brief and came back with a job portal that just worked — responsive, clean, and shipped ahead of schedule. He owned the UI/UX end to end and made the whole thing feel effortless.",
+    name: "Daniel Reyes",
+    title: "Project Lead, Leentech Network Solutions",
   },
   {
     quote:
-      "We handed over a vague brief and got back a system, not a screen. Our whole team builds faster because of the foundations Alex laid.",
-    name: "Marco Belli",
-    title: "Eng Lead, Northwind",
+      "He's the teammate you want on a deadline. During our thesis he led the front-end and kept everyone unblocked — the polish on ReadSpeak is a big reason it got recognized.",
+    name: "Patricia Lim",
+    title: "Thesis Teammate, LPU–Cavite",
   },
   {
     quote:
-      "Fast, thoughtful, and genuinely kind in code review. The kind of teammate who raises the whole room's standards.",
-    name: "Priya Nair",
-    title: "Staff Engineer, Cobalt",
+      "Fast, communicative, and genuinely thoughtful about details. I handed him a rough Figma and got back a pixel-faithful, accessible build with animations I didn't even ask for.",
+    name: "Marcus Tan",
+    title: "Founder, Freelance Client",
   },
 ];
 
 export const socials = [
   { label: "GitHub", short: "GH", href: "https://github.com" },
-  { label: "LinkedIn", short: "IN", href: "https://linkedin.com" },
+  {
+    label: "LinkedIn",
+    short: "IN",
+    href: "https://www.linkedin.com/in/ranniel-abueg/",
+  },
   { label: "X", short: "X", href: "https://x.com" },
   { label: "Instagram", short: "IG", href: "https://instagram.com" },
 ];

@@ -10,6 +10,7 @@ import {
 import { about, stack } from "@/lib/data";
 import { Reveal } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
+import { SlideText } from "./SlideText";
 
 const groupIcon: Record<string, LucideIcon> = {
   Frontend: Boxes,
@@ -26,11 +27,11 @@ export function About() {
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
         {/* bio */}
         <div className="lg:col-span-7">
-          <Reveal>
-            <h2 className="display max-w-2xl text-[clamp(1.9rem,4.5vw,3.4rem)] text-paper">
-              {about.lead}
-            </h2>
-          </Reveal>
+          <SlideText
+            as="h2"
+            lines={about.lead}
+            className="display max-w-2xl text-[clamp(1.9rem,4.5vw,3.4rem)] text-paper"
+          />
           <div className="mt-8 max-w-xl space-y-5">
             {about.paragraphs.map((p, i) => (
               <Reveal key={i} delay={0.05 * i}>

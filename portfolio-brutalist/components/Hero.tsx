@@ -1,15 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowDownRight } from "lucide-react";
 import { profile } from "@/lib/data";
 
 export function Hero() {
-  const reduce = useReducedMotion();
-
+  // Constant values (no useReducedMotion branch) keep SSR and client markup
+  // identical — avoids hydration mismatch. Reduced-motion is honored globally
+  // via globals.css (durations collapse to ~0).
   const rise = (delay: number) => ({
-    initial: { opacity: 0, y: reduce ? 0 : 24 },
+    initial: { opacity: 0, y: 24 },
     animate: { opacity: 1, y: 0 },
     transition: { duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] as const },
   });
@@ -64,29 +65,29 @@ export function Hero() {
               </span>
             ))}
             <p className="mt-4 max-w-xs font-sans text-sm leading-relaxed text-paper-muted">
-              Designing and engineering web products end-to-end — from the data
-              model to the last 8px of polish.
+              Building web apps end-to-end — from the data model to the last 8px
+              of polish.
             </p>
           </motion.div>
 
           {/* feature image */}
           <motion.div
-            initial={{ opacity: 0, scale: reduce ? 1 : 0.96 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.9, delay: 0.36, ease: [0.16, 1, 0.3, 1] }}
-            className="relative mx-auto aspect-[3/4] w-full max-w-[260px] overflow-hidden rounded-sm border border-line lg:col-span-4"
+            className="relative mx-auto aspect-[4/5] w-full max-w-[280px] overflow-hidden rounded-sm border border-line lg:col-span-4"
           >
             <Image
-              src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?auto=format&fit=crop&w=900&q=80"
+              src="/ranniel.jpg"
               alt={`Portrait of ${profile.name}`}
               fill
               priority
-              sizes="(max-width: 1024px) 260px, 300px"
-              className="object-cover grayscale transition-[filter] duration-500 hover:grayscale-0"
+              sizes="(max-width: 1024px) 280px, 320px"
+              className="object-cover object-top grayscale transition-[filter] duration-500 hover:grayscale-0"
             />
             <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/50 to-transparent" />
             <span className="absolute bottom-2 left-2 label text-paper">
-              Open for freelance
+              Open for work
             </span>
           </motion.div>
 
@@ -111,7 +112,7 @@ export function Hero() {
       <div className="shell pointer-events-none absolute inset-x-0 bottom-6 hidden items-center gap-2 sm:flex">
         <motion.span
           aria-hidden
-          animate={reduce ? {} : { y: [0, 5, 0] }}
+          animate={{ y: [0, 5, 0] }}
           transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
           className="text-paper-faint"
         >

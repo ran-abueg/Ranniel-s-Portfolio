@@ -4,6 +4,7 @@ import { Award, Mic, Rocket, Star, type LucideIcon } from "lucide-react";
 import { milestones } from "@/lib/data";
 import { Reveal } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
+import { SlideLines } from "./SlideText";
 
 const icons: Record<string, LucideIcon> = { Award, Star, Rocket, Mic };
 
@@ -12,12 +13,13 @@ export function Recognition() {
     <section className="shell scroll-mt-20 py-20 sm:py-28">
       <SectionLabel index="03" title="Recognition & Milestones" />
 
-      <Reveal>
-        <h2 className="display mb-12 max-w-3xl text-[clamp(2rem,5vw,3.6rem)] text-paper">
-          Moments that
-          <span className="text-accent">.</span> mattered
-        </h2>
-      </Reveal>
+      <h2 className="display mb-12 max-w-3xl text-[clamp(2rem,5vw,3.6rem)] text-paper">
+        <SlideLines>
+          <span>
+            Moments that<span className="text-accent">.</span> mattered
+          </span>
+        </SlideLines>
+      </h2>
 
       <div className="grid grid-cols-1 gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
         {milestones.map((m, i) => {

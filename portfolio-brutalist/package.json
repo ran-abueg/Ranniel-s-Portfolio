@@ -7,10 +7,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "shoot-previews": "tsx scripts/shoot-previews.mts"
   },
   "dependencies": {
     "framer-motion": "^11.11.17",
+    "gsap": "^3.15.0",
+    "lenis": "^1.3.23",
     "lucide-react": "^0.460.0",
     "next": "15.0.3",
     "react": "18.3.1",
@@ -21,8 +24,11 @@
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "autoprefixer": "^10.4.20",
+    "playwright": "^1.60.0",
     "postcss": "^8.4.49",
+    "sharp": "^0.33.5",
     "tailwindcss": "^3.4.15",
+    "tsx": "^4.22.4",
     "typescript": "^5.6.3"
   }
 }

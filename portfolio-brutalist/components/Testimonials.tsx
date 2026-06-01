@@ -4,6 +4,7 @@ import { Quote } from "lucide-react";
 import { testimonials } from "@/lib/data";
 import { Reveal } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
+import { SlideLines } from "./SlideText";
 
 export function Testimonials() {
   return (
@@ -14,13 +15,12 @@ export function Testimonials() {
       <div className="shell">
         <SectionLabel index="04" title="Testimonials" />
 
-        <Reveal>
-          <h2 className="display mb-14 text-[clamp(2.4rem,8vw,6.5rem)] text-paper">
-            What People
-            <br />
+        <h2 className="display mb-14 text-[clamp(2.4rem,8vw,6.5rem)] text-paper">
+          <SlideLines>
+            <span>What People</span>
             <span className="ghost-text">Say</span>
-          </h2>
-        </Reveal>
+          </SlideLines>
+        </h2>
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           {testimonials.map((t, i) => (

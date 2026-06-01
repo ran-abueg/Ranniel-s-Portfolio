@@ -9,10 +9,12 @@ import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { SocialRail } from "@/components/SocialRail";
 import { CornerWidget } from "@/components/CornerWidget";
+import { SmoothScroll } from "@/components/SmoothScroll";
 
 export default function Home() {
   return (
     <>
+      <SmoothScroll />
       <Header />
       <SocialRail />
       <CornerWidget />

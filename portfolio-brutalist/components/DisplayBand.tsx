@@ -1,21 +1,17 @@
 "use client";
 
 import { useRef } from "react";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { profile } from "@/lib/data";
 
 /**
  * Oversized text rows that drift horizontally as the section scrolls past.
  * Alternating rows move in opposite directions for a layered, kinetic feel.
+ * (Scroll-linked `style` transforms apply only after mount, so they don't
+ * affect SSR markup — safe for hydration.)
  */
 export function DisplayBand() {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
@@ -25,8 +21,8 @@ export function DisplayBand() {
   const xRight = useTransform(scrollYProgress, [0, 1], ["-12%", "12%"]);
 
   const rows = [
-    { words: [profile.band[0], profile.band[1]], x: reduce ? undefined : xLeft, ghost: false },
-    { words: [profile.band[2], profile.band[3]], x: reduce ? undefined : xRight, ghost: true },
+    { words: [profile.band[0], profile.band[1]], x: xLeft, ghost: false },
+    { words: [profile.band[2], profile.band[3]], x: xRight, ghost: true },
   ];
 
   return (

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Clock } from "./Clock";
 
 const moods = [
@@ -17,7 +17,6 @@ const moods = [
  */
 export function CornerWidget() {
   const [i, setI] = useState(0);
-  const reduce = useReducedMotion();
   const mood = moods[i];
 
   return (
@@ -36,9 +35,9 @@ export function CornerWidget() {
         <AnimatePresence mode="wait">
           <motion.span
             key={mood.tag}
-            initial={{ opacity: 0, y: reduce ? 0 : 6 }}
+            initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: reduce ? 0 : -6 }}
+            exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.2 }}
             className="flex items-center gap-2"
           >

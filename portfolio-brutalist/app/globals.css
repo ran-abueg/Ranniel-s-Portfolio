@@ -36,8 +36,26 @@
   border-color: var(--line);
 }
 
-html {
+/* Native smooth-scroll only when Lenis is NOT driving (touch / reduced-motion).
+   When Lenis is active it adds .lenis to <html>; we hand scrolling to it to
+   avoid the two smoothing systems fighting. */
+html:not(.lenis) {
   scroll-behavior: smooth;
+}
+
+/* ---- Lenis smooth-scroll required styles ---- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
