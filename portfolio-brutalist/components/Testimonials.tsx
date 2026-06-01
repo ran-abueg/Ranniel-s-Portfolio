@@ -13,7 +13,7 @@ export function Testimonials() {
       className="scroll-mt-20 border-t border-line bg-ink-soft py-20 sm:py-28"
     >
       <div className="shell">
-        <SectionLabel index="04" title="Testimonials" />
+        <SectionLabel index="05" title="Testimonials" />
 
         <h2 className="display mb-14 text-[clamp(2.4rem,8vw,6.5rem)] text-paper">
           <SlideLines>

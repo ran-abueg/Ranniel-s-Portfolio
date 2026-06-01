@@ -298,6 +298,97 @@ export const testimonials: Testimonial[] = [
   },
 ];
 
+export type Certificate = {
+  title: string;
+  issuer: string;
+  year: string;
+  file: string; // filename in /public/certificates (raw; encoded at render)
+  type: "image" | "pdf";
+  // lucide-react icon name
+  icon:
+    | "BadgeCheck"
+    | "Layers"
+    | "Code2"
+    | "Hexagon"
+    | "SquareCode"
+    | "Network"
+    | "Database"
+    | "Languages";
+  highlight?: string; // optional badge, e.g. "300 hrs", "C2 Proficient"
+};
+
+export const certificates: Certificate[] = [
+  {
+    title: "Front-End Engineer Internship",
+    issuer: "Leentech Network Solutions",
+    year: "2024",
+    file: "AbuegCOC.png",
+    type: "image",
+    icon: "BadgeCheck",
+    highlight: "300 hrs",
+  },
+  {
+    title: "Complete Full-Stack Web Development Bootcamp",
+    issuer: "Udemy · Dr. Angela Yu",
+    year: "2025",
+    file: "Full Stack.jpg",
+    type: "image",
+    icon: "Layers",
+    highlight: "61.5 hrs",
+  },
+  {
+    title: "Angular — The Complete Guide (2025 Edition)",
+    issuer: "Udemy · Maximilian Schwarzmüller",
+    year: "2025",
+    file: "Angular.jpg",
+    type: "image",
+    icon: "Code2",
+    highlight: "56 hrs",
+  },
+  {
+    title: "Complete Node.js Developer Course (3rd Edition)",
+    issuer: "Udemy · Andrew Mead & Rob Percival",
+    year: "2025",
+    file: "NodeJS.jpg",
+    type: "image",
+    icon: "Hexagon",
+    highlight: "35 hrs",
+  },
+  {
+    title: "Learn Visual Studio Code (2020)",
+    issuer: "Udemy · James Quick",
+    year: "2025",
+    file: "VS Code.jpg",
+    type: "image",
+    icon: "SquareCode",
+  },
+  {
+    title: "Networking Basics",
+    issuer: "Cisco Networking Academy",
+    year: "2024",
+    file: "Networking_Basics_Badge20241221-27-rsxooz.pdf",
+    type: "pdf",
+    icon: "Network",
+  },
+  {
+    title: "SAP Business One — SAP Basic",
+    issuer: "LPU · FIT Academy",
+    year: "2022",
+    file: "SAP.pdf",
+    type: "pdf",
+    icon: "Database",
+  },
+  {
+    title: "EF SET English Certificate",
+    issuer: "EF Standard English Test",
+    year: "2025",
+    file: "EF SET Certificate.pdf",
+    type: "pdf",
+    icon: "Languages",
+    highlight: "C2 Proficient",
+  },
+];
+
 export const socials = [
   { label: "GitHub", short: "GH", href: "https://github.com/frieren17-dev" },
   {
@@ -311,6 +402,7 @@ export const socials = [
 export const nav = [
   { label: "About", href: "#about" },
   { label: "Work", href: "#work" },
+  { label: "Certs", href: "#certifications" },
   { label: "Testimonials", href: "#testimonials" },
   { label: "Contact", href: "#contact" },
 ];

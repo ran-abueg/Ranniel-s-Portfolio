@@ -4,6 +4,7 @@ import { DisplayBand } from "@/components/DisplayBand";
 import { About } from "@/components/About";
 import { FeaturedWork } from "@/components/FeaturedWork";
 import { Recognition } from "@/components/Recognition";
+import { Certifications } from "@/components/Certifications";
 import { Testimonials } from "@/components/Testimonials";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
@@ -26,6 +27,7 @@ export default function Home() {
         <About />
         <FeaturedWork />
         <Recognition />
+        <Certifications />
         <Testimonials />
         <Contact />
       </main>

@@ -25,6 +25,11 @@ const sans = Sora({
 export const metadata: Metadata = {
   title: `${profile.name} — ${profile.role}`,
   description: profile.metaDescription,
+  // Static favicon in /public (avoids Next's app/icon metadata loader, which
+  // breaks on the apostrophe in this project's folder path).
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+  },
   openGraph: {
     title: `${profile.name} — ${profile.role}`,
     description: profile.metaDescription,

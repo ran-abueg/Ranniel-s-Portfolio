@@ -27,7 +27,7 @@ export function Contact() {
       className="shell scroll-mt-20 py-24 sm:py-32"
       aria-label="Contact"
     >
-      <SectionLabel index="05" title="Contact" />
+      <SectionLabel index="06" title="Contact" />
 
       <h2 className="display text-[clamp(2.8rem,11vw,9rem)] text-paper">
         <SlideLines>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Scott Pilgrim star">
+  <rect width="32" height="32" rx="7" fill="#0a0a0a"/>
+  <path d="M16 4.5 L18.70 12.28 L26.94 12.45 L20.38 17.42 L22.76 25.30 L16 20.6 L9.24 25.30 L11.62 17.42 L5.06 12.45 L13.30 12.28 Z"
+        fill="#ffc91f" stroke="#e58e00" stroke-width="1.1" stroke-linejoin="round"/>
+  <circle cx="13.2" cy="11.6" r="0.9" fill="#fff3c4"/>
+</svg>
