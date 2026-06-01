@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { nav, profile } from "@/lib/data";
 import { ThemeToggle } from "./ThemeToggle";
+import { openResume } from "./ResumeButton";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -73,6 +74,13 @@ export function Header() {
                 {item.label}
               </a>
             ))}
+            <button
+              type="button"
+              onClick={openResume}
+              className="focusable rounded-full border border-accent/40 bg-accent/5 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-paper transition-colors hover:border-accent hover:bg-accent/10"
+            >
+              Résumé
+            </button>
           </nav>
 
           <ThemeToggle />
@@ -123,6 +131,20 @@ export function Header() {
                   </span>
                 </motion.a>
               ))}
+              <motion.button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  openResume();
+                }}
+                initial={{ opacity: 0, x: reduce ? 0 : -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: reduce ? 0 : 0.06 * nav.length + 0.05 }}
+                className="flex items-baseline justify-between border-b border-line py-5 text-left"
+              >
+                <span className="display text-5xl text-accent">Résumé</span>
+                <span className="label text-paper-faint">0{nav.length + 1}</span>
+              </motion.button>
               <div className="mt-8 flex items-center gap-2">
                 <span className="relative flex h-2 w-2">
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />

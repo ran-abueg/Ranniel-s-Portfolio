@@ -10,11 +10,13 @@ import { Footer } from "@/components/Footer";
 import { SocialRail } from "@/components/SocialRail";
 import { CornerWidget } from "@/components/CornerWidget";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { ResumeModal } from "@/components/ResumeButton";
 
 export default function Home() {
   return (
     <>
       <SmoothScroll />
+      <ResumeModal />
       <Header />
       <SocialRail />
       <CornerWidget />
