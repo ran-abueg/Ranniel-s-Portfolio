@@ -306,6 +306,7 @@ export type Certificate = {
   type: "image" | "pdf";
   // lucide-react icon name
   icon:
+    | "GraduationCap"
     | "BadgeCheck"
     | "Layers"
     | "Code2"
@@ -318,6 +319,15 @@ export type Certificate = {
 };
 
 export const certificates: Certificate[] = [
+  {
+    title: "B.S. Computer Science — Diploma",
+    issuer: "Lyceum of the Philippines University – Cavite",
+    year: "2025",
+    file: "diploma.jpg",
+    type: "image",
+    icon: "GraduationCap",
+    highlight: "Dean's List",
+  },
   {
     title: "Front-End Engineer Internship",
     issuer: "Leentech Network Solutions",

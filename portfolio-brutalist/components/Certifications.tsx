@@ -10,6 +10,7 @@ import {
   Download,
   ExternalLink,
   FileText,
+  GraduationCap,
   Hexagon,
   Languages,
   Layers,
@@ -25,6 +26,7 @@ import { SectionLabel } from "./SectionLabel";
 import { SlideLines } from "./SlideText";
 
 const icons: Record<Certificate["icon"], LucideIcon> = {
+  GraduationCap,
   BadgeCheck,
   Layers,
   Code2,
