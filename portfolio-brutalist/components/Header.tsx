@@ -10,6 +10,7 @@ import { openResume } from "./ResumeButton";
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeId, setActiveId] = useState<string>("");
   const reduce = useReducedMotion();
 
   useEffect(() => {
@@ -17,6 +18,28 @@ export function Header() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Scroll-spy: highlight the nav item whose section is in the middle band of
+  // the viewport. The -45%/-45% rootMargin makes a thin "active line" so only
+  // one section is current at a time.
+  useEffect(() => {
+    const sections = nav
+      .map((n) => document.getElementById(n.href.slice(1)))
+      .filter((el): el is HTMLElement => el !== null);
+    if (!sections.length) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const hit = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (hit) setActiveId(hit.target.id);
+      },
+      { rootMargin: "-45% 0px -45% 0px", threshold: [0, 0.5, 1] },
+    );
+    sections.forEach((s) => io.observe(s));
+    return () => io.disconnect();
   }, []);
 
   // Lock scroll when the mobile menu is open.
@@ -65,15 +88,27 @@ export function Header() {
           <span className="hidden h-4 w-px bg-line sm:block" />
 
           <nav className="hidden items-center gap-5 md:flex" aria-label="Primary">
-            {nav.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="focusable link-underline font-mono text-[11px] uppercase tracking-[0.14em] text-paper-muted transition-colors hover:text-paper"
-              >
-                {item.label}
-              </a>
-            ))}
+            {nav.map((item) => {
+              const active = activeId === item.href.slice(1);
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "true" : undefined}
+                  className={`focusable link-underline flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors ${
+                    active ? "text-accent" : "text-paper-muted hover:text-paper"
+                  }`}
+                >
+                  <span
+                    className={`h-1 w-1 rounded-full bg-accent transition-opacity ${
+                      active ? "opacity-100" : "opacity-0"
+                    }`}
+                    aria-hidden
+                  />
+                  {item.label}
+                </a>
+              );
+            })}
             <button
               type="button"
               onClick={openResume}
@@ -115,22 +150,28 @@ export function Header() {
               aria-label="Mobile"
               className="shell flex flex-col gap-2 pt-10"
             >
-              {nav.map((item, i) => (
-                <motion.a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  initial={{ opacity: 0, x: reduce ? 0 : -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: reduce ? 0 : 0.06 * i + 0.05 }}
-                  className="flex items-baseline justify-between border-b border-line py-5"
-                >
-                  <span className="display text-5xl text-paper">{item.label}</span>
-                  <span className="label text-paper-faint">
-                    0{i + 1}
-                  </span>
-                </motion.a>
-              ))}
+              {nav.map((item, i) => {
+                const active = activeId === item.href.slice(1);
+                return (
+                  <motion.a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    aria-current={active ? "true" : undefined}
+                    initial={{ opacity: 0, x: reduce ? 0 : -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: reduce ? 0 : 0.06 * i + 0.05 }}
+                    className="flex items-baseline justify-between border-b border-line py-5"
+                  >
+                    <span
+                      className={`display text-5xl ${active ? "text-accent" : "text-paper"}`}
+                    >
+                      {item.label}
+                    </span>
+                    <span className="label text-paper-faint">0{i + 1}</span>
+                  </motion.a>
+                );
+              })}
               <motion.button
                 type="button"
                 onClick={() => {

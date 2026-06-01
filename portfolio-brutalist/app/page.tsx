@@ -2,6 +2,7 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { DisplayBand } from "@/components/DisplayBand";
 import { About } from "@/components/About";
+import { ProjectReel } from "@/components/ProjectReel";
 import { FeaturedWork } from "@/components/FeaturedWork";
 import { Recognition } from "@/components/Recognition";
 import { Certifications } from "@/components/Certifications";
@@ -25,6 +26,7 @@ export default function Home() {
         <Hero />
         <DisplayBand />
         <About />
+        <ProjectReel />
         <FeaturedWork />
         <Recognition />
         <Certifications />

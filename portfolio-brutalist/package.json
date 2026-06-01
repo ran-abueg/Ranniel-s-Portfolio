@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "shoot-previews": "tsx scripts/shoot-previews.mts"
+    "shoot-previews": "tsx scripts/shoot-previews.mts",
+    "make-reel": "tsx scripts/make-reel.mts"
   },
   "dependencies": {
     "framer-motion": "^11.11.17",
