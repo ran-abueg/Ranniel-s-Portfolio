@@ -10,27 +10,46 @@ export const profile = {
   role: "Full Stack Web Developer",
   // Two-line hero headline; each entry is a line.
   headline: ["Full-Stack", "Web Developer"],
+  // Rotating hero titles — the headline cycles through these (one every few
+  // seconds). Each entry is a [top line, bottom line] pair. The first must
+  // match `headline` above so server + first client render agree.
+  titles: [
+    ["Full-Stack", "Web Developer"],
+    ["AI", "Automation"],
+    ["Customer", "Support"],
+    ["Market", "Research"],
+  ],
   location: "Cavite, PH",
   year: "2026",
   status: "Open for work",
   email: "rannielabueg17@gmail.com",
   // Résumé PDF in /public — previewed + downloaded from the Contact section.
-  resumeUrl: "/Abueg_CV_2026.pdf",
+  resumeUrl: "/Resume%20-%20Ranniel%20Abueg.pdf",
   resumeFileName: "Ranniel-Abueg-CV.pdf",
   metaDescription:
     "Ranniel Abueg — full-stack web developer building fast, accessible, AI-powered web apps with React, Next.js, TypeScript and Tailwind.",
   // Short hero tagline tags
   heroTags: ["Full-Stack", "React", "Next.js", "UI/UX"],
   // Big scrolling display band words
-  band: ["Web Dev", "& Apps", "UI/UX", "& AI"],
+  band: [
+    "Web Dev",
+    "& Apps",
+    "UI/UX",
+    "& AI",
+    "AI Automations",
+    "& Content Creation",
+    "Customer Support",
+    "& Market Research",
+  ],
 };
 
 export const about = {
-  lead: "I build web apps at the seam between engineering and design.",
+  lead: "I build web apps — and run the automations, content and support that keep them moving.",
   paragraphs: [
     "I'm a full-stack web developer and fresh Computer Science graduate from Lyceum of the Philippines University – Cavite (Dean's List), where I led my thesis team to a Best-in-Thesis nomination and presented our work internationally in Japan.",
     "As a front-end engineering intern at Leentech, I delivered 90% of the front-end for a US-based job portal and owned the UI/UX end to end — from layout to final client pitch. I care about responsive interfaces, clean code, and details that make a product feel considered.",
-    "Lately I've been shipping a steady stream of React, Next.js and AI-powered apps on Vercel. Currently open for work and happy to talk over a long async thread or a quick call.",
+    "Beyond shipping React, Next.js and AI-powered apps on Vercel, I help teams with the work around the product too — AI automations that cut out busywork, content creation, customer support, and market research. The kind of end-to-end help that lets a small team move like a much bigger one.",
+    "Currently open for work and happy to talk over a long async thread or a quick call.",
   ],
 };
 
@@ -55,11 +74,18 @@ export const stack: StackGroup[] = [
   },
   {
     label: "Backend",
-    items: ["Node.js", "Python", "REST APIs", "SQL"],
+    items: ["Node.js", "Python", "REST APIs", "YouTube API", "SQL"],
   },
   {
     label: "Database & AI",
-    items: ["PostgreSQL", "MySQL", "Supabase", "AI SDK", "Machine Learning"],
+    items: [
+      "PostgreSQL",
+      "MySQL",
+      "Supabase",
+      "AI SDK",
+      "Machine Learning",
+      "Wav2Vec2Phoneme",
+    ],
   },
   {
     label: "Tools",
@@ -211,14 +237,14 @@ export const projects: Project[] = [
   },
   {
     index: "10",
-    title: "Tester Smart Watch Pro",
-    slug: "tester-smart-watch-pro",
+    title: "Onyx Smart Watch Pro",
+    slug: "onyx-smart-watch-pro",
     blurb:
       "A product experience for a smartwatch — features, specs and monitoring presented for a wearable device.",
     tags: ["Next.js", "React", "Tailwind"],
     year: "2025",
     href: "https://tester-watch-pro.vercel.app/",
-    shot: "/previews/tester-smart-watch-pro.png",
+    shot: "/previews/onyx-smart-watch-pro.png",
     image:
       "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1400&q=80",
     accentLabel: "Wearable",

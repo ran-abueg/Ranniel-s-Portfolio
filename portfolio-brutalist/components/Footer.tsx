@@ -27,10 +27,6 @@ export function Footer() {
         <div className="flex flex-col justify-between gap-10 sm:flex-row">
           <div>
             <span className="label">{profile.year} / Portfolio</span>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-paper-muted">
-              Built from scratch with Next.js, TypeScript, Tailwind and Framer
-              Motion. Designed to be copied, edited and made your own.
-            </p>
           </div>
 
           <nav aria-label="Footer" className="flex flex-col gap-3">

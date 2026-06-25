@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDownRight } from "lucide-react";
 import { profile } from "@/lib/data";
 
@@ -14,6 +15,18 @@ export function Hero() {
     animate: { opacity: 1, y: 0 },
     transition: { duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] as const },
   });
+
+  // Rotate the headline through profile.titles. Starts at 0 (matches SSR), then
+  // advances every 5s once mounted on the client — so no hydration mismatch.
+  const [titleIndex, setTitleIndex] = useState(0);
+  useEffect(() => {
+    if (profile.titles.length <= 1) return;
+    const id = setInterval(() => {
+      setTitleIndex((i) => (i + 1) % profile.titles.length);
+    }, 5000);
+    return () => clearInterval(id);
+  }, []);
+  const title = profile.titles[titleIndex];
 
   return (
     <section
@@ -35,21 +48,28 @@ export function Hero() {
           <span className="label">Selected developer</span>
         </motion.div>
 
-        {/* Giant headline */}
-        <h1 className="display text-paper">
-          <motion.span
-            {...rise(0.12)}
-            className="block text-[clamp(3.5rem,15vw,13rem)]"
-          >
-            {profile.headline[0]}
-          </motion.span>
-          <motion.span
-            {...rise(0.2)}
-            className="flex items-end gap-[2vw] text-[clamp(3.5rem,15vw,13rem)]"
-          >
-            <span className="text-accent">/</span>
-            <span>{profile.headline[1]}</span>
-          </motion.span>
+        {/* Giant headline — rotates through profile.titles every 5s.
+            Fixed two-line height + absolutely-positioned swaps so rotating
+            titles never reflow the content below. */}
+        <h1 className="display relative min-h-[calc(1.7*clamp(3.5rem,15vw,13rem))] text-paper">
+          <AnimatePresence>
+            <motion.span
+              key={titleIndex}
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -24 }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              className="absolute inset-x-0 top-0 block"
+            >
+              <span className="block whitespace-nowrap text-[clamp(3.5rem,15vw,13rem)] leading-[0.85]">
+                {title[0]}
+              </span>
+              <span className="flex items-end gap-[2vw] whitespace-nowrap text-[clamp(3.5rem,15vw,13rem)] leading-[0.85]">
+                <span className="text-accent">/</span>
+                <span>{title[1]}</span>
+              </span>
+            </motion.span>
+          </AnimatePresence>
         </h1>
 
         {/* tags + image + name row */}
