@@ -24,8 +24,8 @@ export const profile = {
   status: "Open for work",
   email: "rannielabueg17@gmail.com",
   // Résumé PDF in /public — previewed + downloaded from the Contact section.
-  resumeUrl: "/Resume%20-%20Ranniel%20Abueg.pdf",
-  resumeFileName: "Ranniel-Abueg-CV.pdf",
+  resumeUrl: "/Ranniel_Abueg_Resume_2026.pdf",
+  resumeFileName: "Ranniel_Abueg_Resume_2026.pdf",
   metaDescription:
     "Ranniel Abueg — full-stack web developer building fast, accessible, AI-powered web apps with React, Next.js, TypeScript and Tailwind.",
   // Short hero tagline tags
@@ -86,6 +86,10 @@ export const stack: StackGroup[] = [
       "Machine Learning",
       "Wav2Vec2Phoneme",
     ],
+  },
+  {
+    label: "Automation",
+    items: ["n8n", "Make", "GoHighLevel"],
   },
   {
     label: "Tools",
