@@ -75,6 +75,11 @@ export function About() {
                 </Reveal>
               );
             })}
+            {/* Fill the trailing empty cell on the 2-col layout so the gray
+                grid backing doesn't show through when there's an odd count. */}
+            {stack.length % 2 === 1 && (
+              <div className="hidden bg-ink sm:block" aria-hidden />
+            )}
           </div>
         </div>
       </div>
