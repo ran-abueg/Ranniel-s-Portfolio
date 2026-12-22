@@ -24,8 +24,8 @@ export const profile = {
   status: "Open for work",
   email: "rannielabueg17@gmail.com",
   // Résumé PDF in /public — previewed + downloaded from the Contact section.
-  resumeUrl: "/Ranniel_Abueg_Resume_2026.pdf",
-  resumeFileName: "Ranniel_Abueg_Resume_2026.pdf",
+  resumeUrl: "/Abueg_Resume.pdf",
+  resumeFileName: "Abueg_Resume.pdf",
   metaDescription:
     "Ranniel Abueg — full-stack web developer building fast, accessible, AI-powered web apps with React, Next.js, TypeScript and Tailwind.",
   // Short hero tagline tags
@@ -104,8 +104,10 @@ export type Project = {
   blurb: string;
   tags: string[];
   year: string;
-  href: string; // live deployment URL — also the screenshot source
-  // Real screenshot of the live site, captured by `npm run shoot-previews`.
+  href: string; // live deployment URL, or repository URL for desktop apps
+  sourceHref?: string;
+  kind: "web" | "desktop";
+  // Real screenshot of the website or desktop app.
   shot: string;
   // Fallback image used if a screenshot hasn't been captured / failed.
   image: string;
@@ -115,45 +117,48 @@ export type Project = {
 export const projects: Project[] = [
   {
     index: "01",
-    title: "Design Concept Generator",
-    slug: "design-concept-generator",
+    title: "Send File Here",
+    slug: "send-file-here",
     blurb:
-      "Turns a creative brief into visual moodboards across multiple aesthetic directions to kick-start homepage design.",
-    tags: ["Next.js", "AI SDK", "Tailwind"],
-    year: "2025",
-    href: "https://design-concept-generator.vercel.app/",
-    shot: "/previews/design-concept-generator.png",
-    image:
-      "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1400&q=80",
-    accentLabel: "AI / Design",
+      "A QR-based file drop for print shops, with print instructions, document previews and a staff inbox. Supports local Wi-Fi uploads and a browser-to-browser online trial.",
+    tags: ["React", "TypeScript", "Express", "WebRTC"],
+    year: "2026",
+    href: "https://sendfile-rho.vercel.app/",
+    sourceHref: "https://github.com/ran-abueg/send-file-here",
+    kind: "web",
+    shot: "/previews/send-file-here.png",
+    image: "/previews/send-file-here.png",
+    accentLabel: "File Sharing / Print",
   },
   {
     index: "02",
-    title: "Morning Briefing",
-    slug: "morning-briefing",
+    title: "Photo Studio",
+    slug: "photo-studio",
     blurb:
-      "A daily live briefing dashboard that auto-updates at 7:00 AM Manila time, with on-demand manual refresh.",
-    tags: ["Next.js", "React", "Cron"],
-    year: "2025",
-    href: "https://morning-briefing-hazel-one.vercel.app/",
-    shot: "/previews/morning-briefing.png",
-    image:
-      "https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=1400&q=80",
-    accentLabel: "Dashboard",
+      "Striplight brings the photo booth to your browser: capture four frames, customize a strip with filters and stickers, then download or share it. A duo booth connects people in two places.",
+    tags: ["Next.js", "TypeScript", "Konva", "Supabase"],
+    year: "2026",
+    href: "https://photo-studio-three-pi.vercel.app/",
+    sourceHref: "https://github.com/ran-abueg/Photo-Studio",
+    kind: "web",
+    shot: "/previews/photo-studio.png",
+    image: "/previews/photo-studio.png",
+    accentLabel: "Photography / Creative",
   },
   {
     index: "03",
-    title: "The Trend Index",
-    slug: "trend-index",
+    title: "Point of Sales",
+    slug: "point-of-sales",
     blurb:
-      "A trend-tracking tool that surfaces and ranks what's rising, packaged in a clean editorial layout.",
-    tags: ["Next.js", "Tailwind", "Charts"],
-    year: "2025",
-    href: "https://trend-finder-liart.vercel.app/",
-    shot: "/previews/trend-index.png",
-    image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
-    accentLabel: "Analytics",
+      "An offline-first coffee shop register with cash and GCash checkout, receipt printing, inventory tracking and sales reports. Installable on tablets and desktops, with data stored on the device.",
+    tags: ["React", "TypeScript", "IndexedDB", "PWA"],
+    year: "2026",
+    href: "https://coffee-shop-pos-eta.vercel.app/",
+    sourceHref: "https://github.com/ran-abueg/Point-of-Sales",
+    kind: "web",
+    shot: "/previews/point-of-sales.png",
+    image: "/previews/point-of-sales.png",
+    accentLabel: "Retail / Offline-First",
   },
   {
     index: "04",
@@ -164,6 +169,7 @@ export const projects: Project[] = [
     tags: ["Next.js", "AI SDK", "YouTube API"],
     year: "2025",
     href: "https://youtube-analyst-sepia.vercel.app/",
+    kind: "web",
     shot: "/previews/youtube-analyst.png",
     image:
       "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=1400&q=80",
@@ -171,87 +177,18 @@ export const projects: Project[] = [
   },
   {
     index: "05",
-    title: "Aure",
-    slug: "aure",
+    title: "Mouse Pointer Mover",
+    slug: "mouse-mover",
     blurb:
-      "A refined design-studio platform for thoughtfully conceived objects and experiences.",
-    tags: ["Next.js", "Tailwind", "Motion"],
-    year: "2025",
-    href: "https://aure-livid.vercel.app/",
-    shot: "/previews/aure.png",
-    image:
-      "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=1400&q=80",
-    accentLabel: "Design",
-  },
-  {
-    index: "06",
-    title: "TesTech",
-    slug: "testech",
-    blurb:
-      "A QA tooling platform bundling visual-regression, end-to-end orchestration and synthetic data generation.",
-    tags: ["Next.js", "TypeScript", "Tailwind"],
-    year: "2025",
-    href: "https://tes-tech-mu.vercel.app/",
-    shot: "/previews/testech.png",
-    image:
-      "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1400&q=80",
-    accentLabel: "DevTools",
-  },
-  {
-    index: "07",
-    title: "Landmarks Atlas",
-    slug: "landmarks-atlas",
-    blurb:
-      "An interactive archive of iconic buildings — blueprints, renders and silhouettes with scroll-driven motion.",
-    tags: ["Next.js", "Three.js", "Motion"],
-    year: "2025",
-    href: "https://3-d-landmark.vercel.app/",
-    shot: "/previews/landmarks-atlas.png",
-    image:
-      "https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1400&q=80",
-    accentLabel: "3D / Interactive",
-  },
-  {
-    index: "08",
-    title: "Ember",
-    slug: "ember",
-    blurb:
-      "A smart slow-brew coffee app for deliberate brewing and keeping every cup warm to the last sip.",
-    tags: ["Next.js", "React", "Tailwind"],
-    year: "2025",
-    href: "https://day-two-m333.vercel.app/",
-    shot: "/previews/ember.png",
-    image:
-      "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1400&q=80",
-    accentLabel: "Product",
-  },
-  {
-    index: "09",
-    title: "Havenham",
-    slug: "havenham",
-    blurb:
-      "A product site for customizable modular housing units built for efficient construction and durability.",
-    tags: ["Next.js", "Tailwind", "Motion"],
-    year: "2025",
-    href: "https://havenham.vercel.app/",
-    shot: "/previews/havenham.png",
-    image:
-      "https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1400&q=80",
-    accentLabel: "Landing",
-  },
-  {
-    index: "10",
-    title: "Onyx Smart Watch Pro",
-    slug: "onyx-smart-watch-pro",
-    blurb:
-      "A product experience for a smartwatch — features, specs and monitoring presented for a wearable device.",
-    tags: ["Next.js", "React", "Tailwind"],
-    year: "2025",
-    href: "https://tester-watch-pro.vercel.app/",
-    shot: "/previews/onyx-smart-watch-pro.png",
-    image:
-      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1400&q=80",
-    accentLabel: "Wearable",
+      "A lightweight Windows utility with smooth pointer movement, adjustable speed and intervals, and optional scrolling. Moving the mouse yourself automatically stops it.",
+    tags: ["C#", ".NET Framework", "WinForms"],
+    year: "2026",
+    href: "https://github.com/ran-abueg/mouse-mover",
+    sourceHref: "https://github.com/ran-abueg/mouse-mover",
+    kind: "desktop",
+    shot: "/previews/mouse-mover.png",
+    image: "/previews/mouse-mover.png",
+    accentLabel: "Windows / Utility",
   },
 ];
 
@@ -430,7 +367,7 @@ export const certificates: Certificate[] = [
 ];
 
 export const socials = [
-  { label: "GitHub", short: "GH", href: "https://github.com/frieren17-dev" },
+  { label: "GitHub", short: "GH", href: "https://github.com/ran-abueg" },
   {
     label: "LinkedIn",
     short: "IN",

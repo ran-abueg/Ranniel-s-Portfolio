@@ -27,13 +27,14 @@ const SETTLE_MS = 2_500; // extra wait after load for fonts/animations
 
 // Optional CLI filter: only shoot slugs containing any of these substrings.
 const filters = process.argv.slice(2).map((s) => s.toLowerCase());
+const webProjects = projects.filter((p) => p.kind === "web");
 const targets = filters.length
-  ? projects.filter((p) =>
+  ? webProjects.filter((p) =>
       filters.some(
         (f) => p.slug.toLowerCase().includes(f) || p.title.toLowerCase().includes(f),
       ),
     )
-  : projects;
+  : webProjects;
 
 async function shoot(browser: Browser, p: (typeof projects)[number]) {
   const page = await browser.newPage({
@@ -41,7 +42,10 @@ async function shoot(browser: Browser, p: (typeof projects)[number]) {
     deviceScaleFactor: 2, // crisp on retina
   });
   try {
-    await page.goto(p.href, { waitUntil: "load", timeout: NAV_TIMEOUT });
+    const response = await page.goto(p.href, { waitUntil: "load", timeout: NAV_TIMEOUT });
+    if (!response?.ok()) {
+      throw new Error(`Preview URL returned HTTP ${response?.status() ?? "unknown"}`);
+    }
     // Best-effort: wait for network to go quiet, but don't fail if it never does.
     await page.waitForLoadState("networkidle", { timeout: 12_000 }).catch(() => {});
     // Dismiss anything that grabbed focus, then let fonts/hero animations settle.

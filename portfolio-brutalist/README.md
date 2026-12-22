@@ -54,20 +54,20 @@ widget, and page-wide smooth/inertia scrolling (Lenis).
 
 ### Add a project
 
-Append an object to the `projects` array:
-
 Append an object to the `projects` array. Then run `npm run shoot-previews` to
 capture its screenshot — that's it, no other file to touch:
 
 ```ts
 {
-  index: "11",                          // shown as the list number
+  index: "06",                          // shown as the list number
   title: "Project Name",
   slug: "project-name",                 // → public/previews/project-name.png
   blurb: "One-line description.",
   tags: ["Next.js", "Postgres"],
   year: "2026",
   href: "https://my-project.vercel.app/", // LIVE url — screenshot source + link-out
+  sourceHref: "https://github.com/user/project", // optional public source code
+  kind: "web",                          // "desktop" links to its repository
   shot: "/previews/project-name.png",     // screenshot path (matches the slug)
   image: "https://…",                     // fallback used until a shot is captured
   accentLabel: "Realtime",                // small chip over the preview
@@ -75,6 +75,12 @@ capture its screenshot — that's it, no other file to touch:
 ```
 
 The pinned sequence and the mobile/fallback grid both update automatically.
+For desktop projects, add a screenshot manually at `shot`; the capture script
+only visits web projects. Run `npm run make-reel` after changing the selection
+or its screenshots so the showreel matches the featured work.
+
+The résumé preview and all download links use `profile.resumeUrl` and
+`profile.resumeFileName`. The current PDF is `public/Abueg_Resume.pdf`.
 
 ### Real project previews (the screenshot script)
 
@@ -84,8 +90,8 @@ with a headless Chromium (Playwright) at a consistent **1440×900** viewport, op
 with `sharp`, and written to `public/previews/<slug>.png`.
 
 ```bash
-npm run shoot-previews          # capture all projects
-npm run shoot-previews -- aure  # only slugs/titles matching "aure"
+npm run shoot-previews                # capture all web projects
+npm run shoot-previews -- photo-studio # only matching slugs/titles
 ```
 
 - URLs are read straight from `lib/data.ts`, so you never maintain them twice.
@@ -98,7 +104,7 @@ npm run shoot-previews -- aure  # only slugs/titles matching "aure"
 On desktop (fine pointer + motion allowed), the section is **pinned and scroll-driven**
 via **GSAP ScrollTrigger** (`pin: true`, `scrub: true`): it sticks to the viewport and
 the page won't advance until you've scrolled through every project. Each one slides and
-fades in; a `01 / 10` counter and a top progress bar track your position; then it unpins
+fades in; a `01 / 05` counter and a top progress bar track your position; then it unpins
 and normal scrolling resumes. Page-wide **smooth/inertia scrolling** comes from **Lenis**
 ([`components/SmoothScroll.tsx`](components/SmoothScroll.tsx)), wired into GSAP's ticker
 and `ScrollTrigger.update` so the two never fight.

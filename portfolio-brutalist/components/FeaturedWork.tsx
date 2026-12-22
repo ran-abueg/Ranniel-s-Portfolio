@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight, ExternalLink, MousePointerClick } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Github, MousePointerClick } from "lucide-react";
 import { projects, type Project } from "@/lib/data";
 import { Reveal } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
@@ -91,16 +91,18 @@ function PinnedWork() {
         },
       });
 
-      // Build the cross-fade/slide between consecutive cards.
+      // Give every project one full timeline unit, matching the active counter.
+      // Hold each screenshot between short transitions at the unit boundaries.
+      tl.to({}, { duration: n }, 0);
       for (let i = 1; i < n; i++) {
         tl.to(
           cards[i - 1],
-          { xPercent: -40, opacity: 0, scale: 0.96, ease: "power2.inOut" },
-          i - 1,
+          { xPercent: -40, opacity: 0, scale: 0.96, duration: 0.3, ease: "power2.inOut" },
+          i - 0.15,
         ).to(
           cards[i],
-          { xPercent: 0, opacity: 1, scale: 1, ease: "power2.out" },
-          i - 1,
+          { xPercent: 0, opacity: 1, scale: 1, duration: 0.3, ease: "power2.inOut" },
+          i - 0.15,
         );
       }
     }, root);
@@ -171,15 +173,28 @@ function PinnedWork() {
                     </li>
                   ))}
                 </ul>
-                <a
-                  href={current.href}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="focusable group mt-6 inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-paper transition-colors hover:border-accent/50 hover:text-accent"
-                >
-                  Open live
-                  <ExternalLink className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </a>
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <a
+                    href={current.href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="focusable group inline-flex items-center gap-1.5 rounded-full border border-line px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-paper transition-colors hover:border-accent/50 hover:text-accent"
+                  >
+                    {current.kind === "web" ? "Open live" : "View GitHub"}
+                    <ExternalLink className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </a>
+                  {current.sourceHref && current.sourceHref !== current.href && (
+                    <a
+                      href={current.sourceHref}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      aria-label={`View ${current.title} source on GitHub`}
+                      className="focusable inline-flex items-center gap-1.5 rounded-full px-3 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-paper-muted transition-colors hover:text-accent"
+                    >
+                      <Github className="h-3.5 w-3.5" /> View source
+                    </a>
+                  )}
+                </div>
               </div>
 
               <p className="mt-8 flex items-center gap-2 label">
@@ -192,7 +207,7 @@ function PinnedWork() {
             <div className="col-span-7">
               <div
                 ref={trackRef}
-                className="relative aspect-[16/10] w-full"
+                className="relative aspect-[16/10] w-full overflow-hidden rounded-lg"
                 aria-hidden
               >
                 {projects.map((p) => (
@@ -250,8 +265,9 @@ function StaticWork() {
           </span>
         </div>
         <p className="mt-4 max-w-md text-[15px] leading-relaxed text-paper-muted">
-          Ten apps shipped on Vercel — AI tools, dashboards, product sites and
-          interactive experiences. Tap any to open it live.
+          A selection of web apps and desktop tools — from creative experiences
+          and analytics to everyday workflows. Explore the live apps and their
+          source code.
         </p>
 
         <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2">
@@ -272,7 +288,8 @@ function StaticWork() {
                     {p.accentLabel}
                   </span>
                   <span className="absolute right-3 top-3 flex items-center gap-1 rounded-full bg-ink/70 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-paper backdrop-blur">
-                    Live <ExternalLink className="h-2.5 w-2.5" />
+                    {p.kind === "web" ? "Live" : "View GitHub"}
+                    <ExternalLink className="h-2.5 w-2.5" />
                   </span>
                 </div>
                 <div className="p-5">
@@ -300,6 +317,17 @@ function StaticWork() {
                   </ul>
                 </div>
               </a>
+              {p.sourceHref && p.sourceHref !== p.href && (
+                <a
+                  href={p.sourceHref}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label={`View ${p.title} source on GitHub`}
+                  className="focusable mt-3 inline-flex items-center gap-2 rounded-full px-3 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-paper-muted transition-colors hover:text-accent"
+                >
+                  <Github className="h-3.5 w-3.5" /> View source
+                </a>
+              )}
             </Reveal>
           ))}
         </div>
@@ -335,7 +363,9 @@ function Shot({
         <div className="flex min-w-0 flex-1 items-center gap-2 rounded-full border border-line bg-ink-soft px-3 py-1">
           <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
           <span className="truncate font-mono text-[10px] text-paper-muted">
-            {project.href.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+            {project.kind === "desktop"
+              ? "Mouse Mover · Windows desktop app"
+              : project.href.replace(/^https?:\/\//, "").replace(/\/$/, "")}
           </span>
         </div>
       </div>
@@ -343,7 +373,7 @@ function Shot({
       <div className="relative h-[calc(100%-37px)] w-full overflow-hidden bg-ink-soft">
         <Image
           src={src}
-          alt={`${project.title} — screenshot of the live site`}
+          alt={`${project.title} — ${project.kind === "desktop" ? "desktop app" : "website"} preview`}
           fill
           sizes="(max-width: 1024px) 100vw, 60vw"
           priority={priority}
